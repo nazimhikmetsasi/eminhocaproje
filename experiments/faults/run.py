@@ -72,7 +72,7 @@ def main() -> None:
     folds = [{"setting": s, **r} for s, rs in
              (("tum", full), ("loc", loc), ("secim", selected), ("cm1", cm1)) for r in rs]
     write_csv(DESTINATION / "folds.csv", ("setting", "fold", "model", "auc", "f1", "mcc"), folds)
-    atomically_write(DESTINATION / "results.json", json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    atomically_write(DESTINATION / "results.json", json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
     print(json.dumps(result["as2"]["summary"], indent=1))
 
 

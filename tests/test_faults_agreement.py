@@ -20,4 +20,6 @@ def test_agreement_explains_differences_by_constructs():
     assert result["spearman_rho"] == pytest.approx(0.5)
     assert result["exact_match_share"] == pytest.approx(1 / 3)
     assert result["explained_share"] == pytest.approx(2 / 3)
+    assert result["nonzero_differences"] == 2
+    assert result["nonzero_explained"] == 1
     assert result["differences"] == {"0": 1, "1": 1, "2": 1}

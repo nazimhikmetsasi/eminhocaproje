@@ -42,6 +42,8 @@
     "p_value": 0.0,
     "exact_match_share": 0.9516219632074147,
     "explained_share": 0.9693161072883022,
+    "nonzero_differences": 689,
+    "nonzero_explained": 616,
     "differences": {
       "-2": 2,
       "0": 13553,

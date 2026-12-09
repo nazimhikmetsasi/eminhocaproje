@@ -26,14 +26,15 @@ Aynı fonksiyon sürümü birden fazla hatanın kopyasında yer aldığı için 
 
 ## AS1 · Ölçüm uyumu
 
-14242 fonksiyonda Spearman ρ = 1,00. Puanların %95,16 kadarı birebir aynı; farkların %96,93 kadarı `with`, `assert` ve `else` dallarıyla açıklanıyor.
+14242 fonksiyonda Spearman ρ = 0,995. Puanların %95,16 kadarı birebir aynı. Fonksiyonların %96,93 kadarında fark `with`, `assert` ve `else` dallarının toplamına eşit; sıfırdan farklı 689 farkın 616 tanesi (%89,40) bu yapılarla açıklanıyor.
 
 ## AS2 · Sınıflandırıcılar (10 katlı gruplu çapraz doğrulama, medyan)
 
-14242 fonksiyon, 808 hatalı. Yalnızca LOC tabanı AUC = 0,69. Friedman p = < 0,001.
+14242 fonksiyon, 808 hatalı. Yalnızca LOC tabanı AUC = 0,69. Friedman p < 0,001.
 
 | Model | AUC | F1 | MCC | Holm p (AUC, LOC'a karşı) | Cliff's δ |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Rastgele | 0,51 | 0,07 | 0,01 | – | – |
 | LR | 0,70 | 0,17 | 0,15 | 0,049 | 0,18 |
 | NB | 0,67 | 0,16 | 0,10 | 0,252 | -0,12 |
 | DT | 0,49 | 0,12 | 0,05 | 0,018 | -1,00 |

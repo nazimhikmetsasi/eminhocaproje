@@ -22,6 +22,19 @@ def pval(value: float) -> str:
     return "< 0,001" if value < 0.001 else f"{value:.3f}".replace(".", ",")
 
 
+def eq(value: float) -> str:
+    text = pval(value)
+    return f"< {text[2:]}" if text.startswith("<") else f"= {text}"
+
+
+def nonzero_clause(as1: dict) -> str:
+    nz, ex = as1.get("nonzero_differences"), as1.get("nonzero_explained")
+    if nz is None or ex is None:
+        return "."
+    share = num(100 * ex / nz) if nz else num(0)
+    return (f"; sıfırdan farklı {nz} farkın {ex} tanesi (%{share}) bu yapılarla açıklanıyor.")
+
+
 def markdown(result: dict, summary: list[dict]) -> str:
     as1, as2, as3, cm1 = result["as1"], result["as2"], result["as3"], result["cm1"]
     lines = ["# Hata tahmini sonuçları", "", "## Veri seti", "",
@@ -35,14 +48,17 @@ def markdown(result: dict, summary: list[dict]) -> str:
                       f"{meta['rows_before_dedup']} satır, {meta['unique_versions']} benzersiz fonksiyon "
                       f"sürümüne indirildi; bir sürüm herhangi bir hatada hatalıysa hatalı sayıldı."]
     lines += ["", "## AS1 · Ölçüm uyumu", "",
-              f"{as1['n']} fonksiyonda Spearman ρ = {num(as1['spearman_rho'])}. Puanların "
-              f"%{num(100 * as1['exact_match_share'])} kadarı birebir aynı; farkların "
-              f"%{num(100 * as1['explained_share'])} kadarı `with`, `assert` ve `else` dallarıyla açıklanıyor.",
+              f"{as1['n']} fonksiyonda Spearman ρ = {as1['spearman_rho']:.3f}".replace(".", ",") +
+              f". Puanların %{num(100 * as1['exact_match_share'])} kadarı birebir aynı. "
+              f"Fonksiyonların %{num(100 * as1['explained_share'])} kadarında fark `with`, `assert` ve "
+              f"`else` dallarının toplamına eşit" + nonzero_clause(as1),
               "", "## AS2 · Sınıflandırıcılar (10 katlı gruplu çapraz doğrulama, medyan)", "",
               f"{as2['functions']} fonksiyon, {as2['faulty']} hatalı. Yalnızca LOC tabanı AUC = "
-              f"{num(as2['loc_baseline']['auc'])}. Friedman p = {pval(as2['auc']['friedman']['p'])}.", "",
+              f"{num(as2['loc_baseline']['auc'])}. Friedman p {eq(as2['auc']['friedman']['p'])}.", "",
               "| Model | AUC | F1 | MCC | Holm p (AUC, LOC'a karşı) | Cliff's δ |",
               "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    r = as2["summary"]["Rastgele"]
+    lines.append(f"| Rastgele | {num(r['auc'])} | {num(r['f1'])} | {num(r['mcc'])} | – | – |")
     for name, test in as2["auc"]["vs_baseline"].items():
         s = as2["summary"][name]
         lines.append(f"| {name} | {num(s['auc'])} | {num(s['f1'])} | {num(s['mcc'])} | "
