@@ -1,0 +1,60 @@
+--- a/backend/app/domain/hesap/pil.py
++++ b/backend/app/domain/hesap/pil.py
+@@ -7,6 +7,19 @@
+ 
+ from app.domain.varliklar import PilGirdisi, PilSonucu, Varsayimlar
+ from app.domain.varsayilanlar import varsayilan_varsayimlar
++
++
++def _pilsiz_tasarruf(uretim, tuketim, v, sebeke_limit_kw):
++    """Pil olmadan doğrudan kullanılan ve şebekeye verilen enerjinin değeri."""
++    dogrudan = sum(min(max(0.0, u), max(0.0, t)) for u, t in zip(uretim, tuketim))
++    fazla = (
++        max(0.0, u) - min(max(0.0, u), max(0.0, t))
++        for u, t in zip(uretim, tuketim)
++    )
++    if sebeke_limit_kw is not None:
++        limit = max(0.0, sebeke_limit_kw)
++        fazla = (min(kwh, limit) for kwh in fazla)
++    return dogrudan * v.tarife_tl_kwh + sum(fazla) * v.fazla_fiyat_tl_kwh
+ 
+ 
+ def pil_simule_et(
+@@ -26,33 +39,11 @@
+     v = varsayimlar or varsayilan_varsayimlar()
+     n = min(len(saatlik_uretim_kwh), len(saatlik_tuketim_kwh))
+ 
+-    if pilsiz_tasarruf_tl is None:
+-        pilsiz_oz = sum(
+-            min(max(0.0, saatlik_uretim_kwh[i]), max(0.0, saatlik_tuketim_kwh[i]))
+-            for i in range(n)
++    temel_tasarruf_tl = pilsiz_tasarruf_tl
++    if temel_tasarruf_tl is None:
++        temel_tasarruf_tl = _pilsiz_tasarruf(
++            saatlik_uretim_kwh, saatlik_tuketim_kwh, v, sebeke_limit_kw
+         )
+-        pilsiz_fazla = sum(
+-            max(0.0, saatlik_uretim_kwh[i])
+-            - min(max(0.0, saatlik_uretim_kwh[i]), max(0.0, saatlik_tuketim_kwh[i]))
+-            for i in range(n)
+-        )
+-        if sebeke_limit_kw is not None:
+-            pilsiz_fazla = sum(
+-                min(
+-                    max(0.0, saatlik_uretim_kwh[i])
+-                    - min(
+-                        max(0.0, saatlik_uretim_kwh[i]),
+-                        max(0.0, saatlik_tuketim_kwh[i]),
+-                    ),
+-                    max(0.0, sebeke_limit_kw),
+-                )
+-                for i in range(n)
+-            )
+-        temel_tasarruf_tl = (
+-            pilsiz_oz * v.tarife_tl_kwh + pilsiz_fazla * v.fazla_fiyat_tl_kwh
+-        )
+-    else:
+-        temel_tasarruf_tl = pilsiz_tasarruf_tl
+ 
+     kapasite = max(0.0, pil_girdisi.kapasite_kwh)
+     guc = max(0.0, pil_girdisi.guc_kw) if pil_girdisi.guc_kw > 0 else kapasite * 0.5

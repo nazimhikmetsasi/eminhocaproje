@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "report_type": "scan",
+  "python_version": "3.13.5",
+  "metric_rules_version": 1,
+  "summary": {
+    "function_count": 11,
+    "max_branch_score": 13,
+    "median_branch_score": 3,
+    "max_line_span": 34,
+    "median_line_span": 11,
+    "flagged_functions": 2,
+    "branch_threshold": 10,
+    "line_threshold": 50,
+    "scanned_files": 1,
+    "failed_files": 0,
+    "excluded_files": 0
+  },
+  "functions": [
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._boundaries",
+      "kind": "method",
+      "start_line": 105,
+      "end_line": 138,
+      "line_span": 34,
+      "branch_score": 13
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._ends_a_sentence",
+      "kind": "method",
+      "start_line": 140,
+      "end_line": 170,
+      "line_span": 31,
+      "branch_score": 11
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._is_abbreviation",
+      "kind": "method",
+      "start_line": 184,
+      "end_line": 192,
+      "line_span": 9,
+      "branch_score": 6
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._digits_end_a_sentence",
+      "kind": "method",
+      "start_line": 172,
+      "end_line": 182,
+      "line_span": 11,
+      "branch_score": 4
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "_can_start_a_sentence",
+      "kind": "function",
+      "start_line": 230,
+      "end_line": 237,
+      "line_span": 8,
+      "branch_score": 4
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter.__init__",
+      "kind": "method",
+      "start_line": 70,
+      "end_line": 80,
+      "line_span": 11,
+      "branch_score": 3
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._build",
+      "kind": "method",
+      "start_line": 195,
+      "end_line": 203,
+      "line_span": 9,
+      "branch_score": 3
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter.split",
+      "kind": "method",
+      "start_line": 82,
+      "end_line": 97,
+      "line_span": 16,
+      "branch_score": 2
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "_normalize_abbreviation",
+      "kind": "function",
+      "start_line": 225,
+      "end_line": 227,
+      "line_span": 3,
+      "branch_score": 2
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "split_sentences",
+      "kind": "function",
+      "start_line": 206,
+      "end_line": 222,
+      "line_span": 17,
+      "branch_score": 1
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter.__call__",
+      "kind": "method",
+      "start_line": 99,
+      "end_line": 101,
+      "line_span": 3,
+      "branch_score": 1
+    }
+  ],
+  "issues": []
+}

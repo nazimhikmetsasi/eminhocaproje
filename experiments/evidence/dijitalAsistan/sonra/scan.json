@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "report_type": "scan",
+  "python_version": "3.13.5",
+  "metric_rules_version": 1,
+  "summary": {
+    "function_count": 63,
+    "max_branch_score": 14,
+    "median_branch_score": 3,
+    "max_line_span": 58,
+    "median_line_span": 16,
+    "flagged_functions": 5,
+    "branch_threshold": 10,
+    "line_threshold": 50,
+    "scanned_files": 8,
+    "failed_files": 0,
+    "excluded_files": 0
+  },
+  "functions": [
+    {
+      "path": "match.py",
+      "qualified_name": "_extract",
+      "kind": "function",
+      "start_line": 475,
+      "end_line": 507,
+      "line_span": 33,
+      "branch_score": 14
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "normalize",
+      "kind": "function",
+      "start_line": 228,
+      "end_line": 275,
+      "line_span": 48,
+      "branch_score": 11
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._ends_a_sentence",
+      "kind": "method",
+      "start_line": 134,
+      "end_line": 164,
+      "line_span": 31,
+      "branch_score": 11
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "_blocks",
+      "kind": "function",
+      "start_line": 422,
+      "end_line": 479,
+      "line_span": 58,
+      "branch_score": 10
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker._pack",
+      "kind": "method",
+      "start_line": 326,
+      "end_line": 345,
+      "line_span": 20,
+      "branch_score": 10
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_analyze",
+      "kind": "function",
+      "start_line": 292,
+      "end_line": 313,
+      "line_span": 22,
+      "branch_score": 9
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_harden",
+      "kind": "function",
+      "start_line": 130,
+      "end_line": 147,
+      "line_span": 18,
+      "branch_score": 9
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_is_plausible_root",
+      "kind": "function",
+      "start_line": 150,
+      "end_line": 161,
+      "line_span": 12,
+      "branch_score": 9
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_is_pattern_compound",
+      "kind": "function",
+      "start_line": 560,
+      "end_line": 588,
+      "line_span": 29,
+      "branch_score": 8
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_compound_spans",
+      "kind": "function",
+      "start_line": 534,
+      "end_line": 557,
+      "line_span": 24,
+      "branch_score": 8
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_root_of",
+      "kind": "function",
+      "start_line": 374,
+      "end_line": 393,
+      "line_span": 20,
+      "branch_score": 8
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_has_possessive_3sg",
+      "kind": "function",
+      "start_line": 513,
+      "end_line": 531,
+      "line_span": 19,
+      "branch_score": 8
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._boundaries",
+      "kind": "method",
+      "start_line": 105,
+      "end_line": 132,
+      "line_span": 28,
+      "branch_score": 7
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "estimate_tokens",
+      "kind": "function",
+      "start_line": 75,
+      "end_line": 110,
+      "line_span": 36,
+      "branch_score": 6
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_harmonizes",
+      "kind": "function",
+      "start_line": 73,
+      "end_line": 90,
+      "line_span": 18,
+      "branch_score": 6
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "TermMatcher.__init__",
+      "kind": "method",
+      "start_line": 615,
+      "end_line": 630,
+      "line_span": 16,
+      "branch_score": 6
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_strip_one",
+      "kind": "function",
+      "start_line": 316,
+      "end_line": 327,
+      "line_span": 12,
+      "branch_score": 6
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._is_abbreviation",
+      "kind": "method",
+      "start_line": 178,
+      "end_line": 186,
+      "line_span": 9,
+      "branch_score": 6
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker._units",
+      "kind": "method",
+      "start_line": 274,
+      "end_line": 289,
+      "line_span": 16,
+      "branch_score": 5
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "_word_spans",
+      "kind": "function",
+      "start_line": 482,
+      "end_line": 497,
+      "line_span": 16,
+      "branch_score": 5
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_candidates",
+      "kind": "function",
+      "start_line": 276,
+      "end_line": 289,
+      "line_span": 14,
+      "branch_score": 5
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "TermMatcher._keys",
+      "kind": "method",
+      "start_line": 683,
+      "end_line": 694,
+      "line_span": 12,
+      "branch_score": 5
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "capitalize_tr",
+      "kind": "function",
+      "start_line": 93,
+      "end_line": 114,
+      "line_span": 22,
+      "branch_score": 4
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker.__init__",
+      "kind": "method",
+      "start_line": 234,
+      "end_line": 249,
+      "line_span": 16,
+      "branch_score": 4
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker._carry_over",
+      "kind": "method",
+      "start_line": 347,
+      "end_line": 360,
+      "line_span": 14,
+      "branch_score": 4
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._digits_end_a_sentence",
+      "kind": "method",
+      "start_line": 166,
+      "end_line": 176,
+      "line_span": 11,
+      "branch_score": 4
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "ChunkOptions.__post_init__",
+      "kind": "method",
+      "start_line": 182,
+      "end_line": 189,
+      "line_span": 8,
+      "branch_score": 4
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "_can_start_a_sentence",
+      "kind": "function",
+      "start_line": 231,
+      "end_line": 238,
+      "line_span": 8,
+      "branch_score": 4
+    },
+    {
+      "path": "embed.py",
+      "qualified_name": "strip_prefix",
+      "kind": "function",
+      "start_line": 96,
+      "end_line": 122,
+      "line_span": 27,
+      "branch_score": 3
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker._fit",
+      "kind": "method",
+      "start_line": 291,
+      "end_line": 313,
+      "line_span": 23,
+      "branch_score": 3
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "fold_ascii",
+      "kind": "function",
+      "start_line": 135,
+      "end_line": 155,
+      "line_span": 21,
+      "branch_score": 3
+    },
+    {
+      "path": "embed.py",
+      "qualified_name": "_apply",
+      "kind": "function",
+      "start_line": 125,
+      "end_line": 135,
+      "line_span": 11,
+      "branch_score": 3
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter.__init__",
+      "kind": "method",
+      "start_line": 70,
+      "end_line": 80,
+      "line_span": 11,
+      "branch_score": 3
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._build",
+      "kind": "method",
+      "start_line": 189,
+      "end_line": 197,
+      "line_span": 9,
+      "branch_score": 3
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_last_vowel",
+      "kind": "function",
+      "start_line": 66,
+      "end_line": 70,
+      "line_span": 5,
+      "branch_score": 3
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "_skip_run",
+      "kind": "function",
+      "start_line": 219,
+      "end_line": 223,
+      "line_span": 5,
+      "branch_score": 3
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "strip_suffix",
+      "kind": "function",
+      "start_line": 338,
+      "end_line": 371,
+      "line_span": 34,
+      "branch_score": 2
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunk.with_context",
+      "kind": "method",
+      "start_line": 139,
+      "end_line": 158,
+      "line_span": 20,
+      "branch_score": 2
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker.chunk",
+      "kind": "method",
+      "start_line": 251,
+      "end_line": 270,
+      "line_span": 20,
+      "branch_score": 2
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter.split",
+      "kind": "method",
+      "start_line": 82,
+      "end_line": 97,
+      "line_span": 16,
+      "branch_score": 2
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker._number",
+      "kind": "method",
+      "start_line": 375,
+      "end_line": 384,
+      "line_span": 10,
+      "branch_score": 2
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker._budget",
+      "kind": "method",
+      "start_line": 315,
+      "end_line": 322,
+      "line_span": 8,
+      "branch_score": 2
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "_blocks.flush",
+      "kind": "function",
+      "start_line": 431,
+      "end_line": 436,
+      "line_span": 6,
+      "branch_score": 2
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "_capitalize_one",
+      "kind": "function",
+      "start_line": 117,
+      "end_line": 120,
+      "line_span": 4,
+      "branch_score": 2
+    },
+    {
+      "path": "embed.py",
+      "qualified_name": "_require_str",
+      "kind": "function",
+      "start_line": 138,
+      "end_line": 140,
+      "line_span": 3,
+      "branch_score": 2
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_require_str",
+      "kind": "function",
+      "start_line": 697,
+      "end_line": 699,
+      "line_span": 3,
+      "branch_score": 2
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "_require_str",
+      "kind": "function",
+      "start_line": 296,
+      "end_line": 298,
+      "line_span": 3,
+      "branch_score": 2
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "_normalize_abbreviation",
+      "kind": "function",
+      "start_line": 226,
+      "end_line": 228,
+      "line_span": 3,
+      "branch_score": 2
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "tokenize_terms",
+      "kind": "function",
+      "start_line": 429,
+      "end_line": 462,
+      "line_span": 34,
+      "branch_score": 1
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "chunk_text",
+      "kind": "function",
+      "start_line": 387,
+      "end_line": 416,
+      "line_span": 30,
+      "branch_score": 1
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "lower_tr",
+      "kind": "function",
+      "start_line": 47,
+      "end_line": 69,
+      "line_span": 23,
+      "branch_score": 1
+    },
+    {
+      "path": "embed.py",
+      "qualified_name": "as_passage",
+      "kind": "function",
+      "start_line": 55,
+      "end_line": 74,
+      "line_span": 20,
+      "branch_score": 1
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "upper_tr",
+      "kind": "function",
+      "start_line": 72,
+      "end_line": 90,
+      "line_span": 19,
+      "branch_score": 1
+    },
+    {
+      "path": "embed.py",
+      "qualified_name": "as_query",
+      "kind": "function",
+      "start_line": 77,
+      "end_line": 93,
+      "line_span": 17,
+      "branch_score": 1
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "split_sentences",
+      "kind": "function",
+      "start_line": 200,
+      "end_line": 216,
+      "line_span": 17,
+      "branch_score": 1
+    },
+    {
+      "path": "normalize.py",
+      "qualified_name": "match_key",
+      "kind": "function",
+      "start_line": 278,
+      "end_line": 293,
+      "line_span": 16,
+      "branch_score": 1
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "TermMatcher.index_keys",
+      "kind": "method",
+      "start_line": 643,
+      "end_line": 656,
+      "line_span": 14,
+      "branch_score": 1
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "TermMatcher.query_keys",
+      "kind": "method",
+      "start_line": 658,
+      "end_line": 671,
+      "line_span": 14,
+      "branch_score": 1
+    },
+    {
+      "path": "chunk.py",
+      "qualified_name": "Chunker._emit",
+      "kind": "method",
+      "start_line": 362,
+      "end_line": 372,
+      "line_span": 11,
+      "branch_score": 1
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "TermMatcher.terms",
+      "kind": "method",
+      "start_line": 632,
+      "end_line": 641,
+      "line_span": 10,
+      "branch_score": 1
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "TermMatcher._run",
+      "kind": "method",
+      "start_line": 673,
+      "end_line": 681,
+      "line_span": 9,
+      "branch_score": 1
+    },
+    {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter.__call__",
+      "kind": "method",
+      "start_line": 99,
+      "end_line": 101,
+      "line_span": 3,
+      "branch_score": 1
+    },
+    {
+      "path": "match.py",
+      "qualified_name": "_longest_first",
+      "kind": "function",
+      "start_line": 174,
+      "end_line": 175,
+      "line_span": 2,
+      "branch_score": 1
+    }
+  ],
+  "issues": []
+}

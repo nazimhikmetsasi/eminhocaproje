@@ -1,0 +1,66 @@
+{
+  "commit": "00400ed0f031f5bd71a44634a06bc65a52c914ca",
+  "baseline_tests": 21,
+  "augmented_tests": 24,
+  "mutations": [
+    {
+      "line": 106,
+      "old": ">",
+      "new": ">=",
+      "before": "survived",
+      "status": "killed",
+      "failing_tests": [
+        "tests.domain.test_pil_sinirlari::test_surplus_then_demand_delivers_round_trip_energy"
+      ]
+    },
+    {
+      "line": 131,
+      "old": ">",
+      "new": ">=",
+      "before": "survived",
+      "status": "killed",
+      "failing_tests": [
+        "tests.domain.test_pil_sinirlari::test_no_production_has_zero_self_consumption[2.0]"
+      ]
+    },
+    {
+      "line": 67,
+      "old": ">",
+      "new": ">=",
+      "before": "survived",
+      "status": "killed",
+      "failing_tests": [
+        "tests.domain.test_pil_sinirlari::test_no_production_has_zero_self_consumption[0.0]"
+      ]
+    }
+  ],
+  "differential_cases": 180,
+  "equal_outputs": true,
+  "reference_output_sha256": "d62944df31bfd9b51471c4c2f51581813905c3d847ed50343b944e88cdf398ff",
+  "refactor_metrics_score_and_span": {
+    "before": {
+      "pil_simule_et": [
+        21,
+        147
+      ],
+      "pilli_oz_tuketim_orani_yuvarla": [
+        1,
+        3
+      ]
+    },
+    "after": {
+      "_pilsiz_tasarruf": [
+        5,
+        11
+      ],
+      "pil_simule_et": [
+        17,
+        125
+      ],
+      "pilli_oz_tuketim_orani_yuvarla": [
+        1,
+        3
+      ]
+    }
+  }
+}

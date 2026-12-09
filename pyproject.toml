@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kodkalitesi"
+version = "1.0.0"
+description = "Python kodu için statik dallanma ve satır aralığı ölçümü"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+study = ["pytest==9.1.1", "coverage==7.16.1"]
+
+[tool.setuptools]
+packages = ["kodkalitesi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"

@@ -1,0 +1,166 @@
+[
+  {
+    "project": "suntech-cati-radari",
+    "commit": "00400ed0f031f5bd71a44634a06bc65a52c914ca",
+    "python_version": "3.13.5",
+    "test_path": "tests/domain",
+    "scan_root": "backend/app/domain",
+    "test_before": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 21
+    },
+    "test_after": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 21
+    },
+    "scan_before": {
+      "function_count": 31,
+      "max_branch_score": 21,
+      "median_branch_score": 5,
+      "max_line_span": 175,
+      "median_line_span": 25,
+      "flagged_functions": 7,
+      "branch_threshold": 10,
+      "line_threshold": 50,
+      "scanned_files": 13,
+      "failed_files": 0,
+      "excluded_files": 0
+    },
+    "scan_after": {
+      "function_count": 31,
+      "max_branch_score": 21,
+      "median_branch_score": 5,
+      "max_line_span": 175,
+      "median_line_span": 25,
+      "flagged_functions": 7,
+      "branch_threshold": 10,
+      "line_threshold": 50,
+      "scanned_files": 13,
+      "failed_files": 0,
+      "excluded_files": 0
+    },
+    "selected": {
+      "path": "hesap/skor.py",
+      "qualified_name": "uygunluk_skoru_hesapla",
+      "status": "matched",
+      "before": {
+        "path": "hesap/skor.py",
+        "qualified_name": "uygunluk_skoru_hesapla",
+        "kind": "function",
+        "start_line": 12,
+        "end_line": 58,
+        "line_span": 47,
+        "branch_score": 6
+      },
+      "after": {
+        "path": "hesap/skor.py",
+        "qualified_name": "uygunluk_skoru_hesapla",
+        "kind": "function",
+        "start_line": 12,
+        "end_line": 55,
+        "line_span": 44,
+        "branch_score": 5
+      },
+      "branch_delta": -1,
+      "line_delta": -3
+    },
+    "module_max_before": 6,
+    "module_max_after": 5,
+    "module_sum_before": 7,
+    "module_sum_after": 6,
+    "added_in_module": []
+  },
+  {
+    "project": "dijitalAsistan",
+    "commit": "e7ceec0b803871e7670abf2f2d568c5a3acc1d76",
+    "python_version": "3.13.5",
+    "test_path": "tests/test_segment.py",
+    "scan_root": "packages/turkish_rag/src/turkish_rag",
+    "test_before": {
+      "tests": 119,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 119
+    },
+    "test_after": {
+      "tests": 119,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 119
+    },
+    "scan_before": {
+      "function_count": 62,
+      "max_branch_score": 14,
+      "median_branch_score": 3.0,
+      "max_line_span": 58,
+      "median_line_span": 16.0,
+      "flagged_functions": 6,
+      "branch_threshold": 10,
+      "line_threshold": 50,
+      "scanned_files": 8,
+      "failed_files": 0,
+      "excluded_files": 0
+    },
+    "scan_after": {
+      "function_count": 63,
+      "max_branch_score": 14,
+      "median_branch_score": 3,
+      "max_line_span": 58,
+      "median_line_span": 16,
+      "flagged_functions": 5,
+      "branch_threshold": 10,
+      "line_threshold": 50,
+      "scanned_files": 8,
+      "failed_files": 0,
+      "excluded_files": 0
+    },
+    "selected": {
+      "path": "segment.py",
+      "qualified_name": "SentenceSplitter._boundaries",
+      "status": "matched",
+      "before": {
+        "path": "segment.py",
+        "qualified_name": "SentenceSplitter._boundaries",
+        "kind": "method",
+        "start_line": 105,
+        "end_line": 138,
+        "line_span": 34,
+        "branch_score": 13
+      },
+      "after": {
+        "path": "segment.py",
+        "qualified_name": "SentenceSplitter._boundaries",
+        "kind": "method",
+        "start_line": 105,
+        "end_line": 132,
+        "line_span": 28,
+        "branch_score": 7
+      },
+      "branch_delta": -6,
+      "line_delta": -6
+    },
+    "module_max_before": 13,
+    "module_max_after": 11,
+    "module_sum_before": 50,
+    "module_sum_after": 47,
+    "added_in_module": [
+      {
+        "path": "segment.py",
+        "qualified_name": "_skip_run",
+        "kind": "function",
+        "start_line": 219,
+        "end_line": 223,
+        "line_span": 5,
+        "branch_score": 3
+      }
+    ]
+  }
+]
