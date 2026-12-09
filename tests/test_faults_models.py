@@ -57,3 +57,31 @@ def test_load_cm1(tmp_path):
     assert names == ["loc", "v(g)"]
     assert X.tolist() == [[1.1, 1.4], [12.0, 3.0]]
     assert y.tolist() == [0, 1]
+
+
+def test_select_sees_only_training_rows_and_groups_never_straddle():
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import StratifiedGroupKFold
+    from experiments.faults.models import SEED
+
+    rng = np.random.default_rng(0)
+    n = 60
+    X = rng.normal(size=(n, 3))
+    X[:, 0] = np.arange(n)  # column 0 doubles as a row id so select can tell which rows it got
+    y = (np.arange(n) % 3 == 0).astype(int)  # 20 positives
+    groups = np.arange(n) // 5  # 12 groups
+    seen = []
+
+    def select(X_train, y_train):
+        seen.append(X_train[:, 0].astype(int))
+        return [0, 1, 2]
+
+    evaluate(X, y, groups, models={"LR": LogisticRegression()}, select=select)
+
+    assert len(seen) == 10
+    for train_ids in seen:
+        test_ids = np.setdiff1d(np.arange(n), train_ids)
+        assert len(train_ids) < n and len(test_ids) > 0
+        assert not set(groups[train_ids]) & set(groups[test_ids])
+    expected = [len(t) for t, _ in StratifiedGroupKFold(10, shuffle=True, random_state=SEED).split(X, y, groups)]
+    assert [len(s) for s in seen] == expected

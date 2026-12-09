@@ -2,6 +2,24 @@
 
 YZM 4313 yazılım kalitesi projesi. Araç, Python fonksiyonlarını ve metotlarını statik olarak ölçer. İki sürüm arasındaki farkları çevrimdışı açılan HTML raporuyla gösterir.
 
+## Araştırma · Python fonksiyonlarında hata tahmini
+
+BugsInPy'nin 17 projesindeki 501 gerçek hatadan 14.242 benzersiz fonksiyon sürümü (808 hatalı) çıkarıldı ve her biri için 21 metrik hesaplandı. Dal sayısını sayan AS1 aracı ile radon karmaşıklığı neredeyse birebir uyuşur (Spearman ρ = 0,995). AS2'de yalnızca lojistik regresyon boyut tabanını geçer (AUC 0,70 ve 0,69, küçük etki). AS3'te çoğunluk oylamasıyla 21 metrikten 9'u kalır ve lojistik regresyonda kayıp olmaz. Aynı hat NASA CM1 üzerinde AUC 0,84 üretir. Bu değer Python verisiyle doğrudan karşılaştırılamaz. [Sonuçlar ve yöntem](experiments/results-faults.md)
+
+Tekrar üretim sırası:
+
+```powershell
+python -m pip install -e ".[study]"
+git clone --depth 1 https://github.com/soarsmu/BugsInPy experiments/work/BugsInPy
+python -B -m experiments.faults.mine
+python -B -m experiments.faults.features
+python -B -m experiments.faults.run
+python -B -m experiments.faults.report
+python -B -m experiments.build_paper
+npm install --prefix experiments/work/node pptxgenjs@3
+node experiments/faults/build_slides.cjs
+```
+
 ## Araştırma · Test inceleme önceliği
 
 Ekip her fonksiyonu tek tek inceleyemediğinde nereden başlamalı? Araç, fonksiyon ölçümlerini testlerin çalıştırmadığı dal sayısıyla birleştirir. İki gerçek kod tabanındaki 62 kontrollü operatör değişikliğiyle üç sıralama yöntemini karşılaştırdık. SunTech pil simülasyonunda bulguyu yeni davranış testleriyle sınadık. [Çevrimdışı araştırma raporu](experiments/evidence/study/arastirma.html) · [Araştırma sorusu, sonuçlar ve tekrarlama komutları](experiments/study/README.md)
@@ -61,4 +79,7 @@ Deneyde asıl Git depolarından alınan sabit sürümler kullanılır. Testler v
 ## Ders teslimi
 
 - [PowerPoint sunumu](teslim/Python-Kod-Kalitesi-Sunum.pptx)
-- [Akademik özet](teslim/Akademik-Ozet.md)
+- [Bildiri (Word)](teslim/Bildiri.docx)
+- [Makale kaynağı](teslim/makale.md)
+
+Kapak ve slaytlardaki ekip bilgisi `teslim/ekip.json` dosyasındadır.

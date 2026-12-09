@@ -1,7 +1,8 @@
 # Tasarım · Python Projelerinde Fonksiyon Düzeyinde Hata Tahmini
 
 **Ders** · YZM 4313 Yazılım Mühendisliği Uygulamaları · Doç. Dr. Emin Borandağ
-**Tarih** · 2026-12-09 · **Durum** · Kararlar alındı, kullanıcı incelemesi bekleniyor
+**Tarih** · 2026-12-09 · **Durum** · Uygulandı
+**Sapma (2026-12-09)** · Fonksiyon sürümleri hata anlık görüntüleri arasında tekilleştirildi.
 
 ## Neden yön değişiyor
 
