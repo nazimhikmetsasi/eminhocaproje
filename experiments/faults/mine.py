@@ -5,6 +5,7 @@ import csv
 import io
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 from experiments.faults.bugsinpy import Bug, load_bugs
@@ -65,6 +66,8 @@ def mine_bug(bug: Bug, repo: Path, snapshots: Path) -> tuple[list[dict], list[di
         file.write_bytes(git(repo, "show", f"{bug.buggy_commit}:{path}"))
     scan = scan_path(target)
     issues += [issue(bug, i.kind, i.path) for i in scan.issues]
+    scanned = {f.path for f in scan.functions} | {i.path for i in scan.issues}
+    issues += [issue(bug, "path_not_scanned", p) for p in sorted(changed) if p not in scanned]
     rows = []
     for path, lines in sorted(changed.items()):
         functions = sorted((f for f in scan.functions if f.path == path), key=lambda f: f.start_line)
@@ -111,6 +114,8 @@ def summarize(bugs: list[Bug], rows: list[dict], issues: list[dict]) -> list[dic
 
 
 def main(argv: list[str] | None = None) -> None:
+    sys.stdout.reconfigure(errors="backslashreplace")
+    sys.stderr.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description="BugsInPy'den fonksiyon düzeyinde veri seti üret.")
     parser.add_argument("--bugsinpy", type=Path, default=WORK / "BugsInPy")
     parser.add_argument("--projects", nargs="*", help="Boş bırakılırsa 17 projenin tamamı.")
@@ -122,8 +127,9 @@ def main(argv: list[str] | None = None) -> None:
         try:
             repo = ensure_clone(bug.github_url, CLONES / bug.project)
             bug_rows, bug_issues = mine_bug(bug, repo, SNAPSHOTS)
-        except (RuntimeError, subprocess.CalledProcessError) as error:
-            bug_rows, bug_issues = [], [issue(bug, f"git: {error}"[:200])]
+        except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:
+            bug_rows, bug_issues = [], [issue(bug, "git_error")]
+            print(f"{bug.project} {bug.bug_id}: git_error: {error}", flush=True)
         rows += bug_rows
         issues += bug_issues
         faulty = sum(r["faulty"] for r in bug_rows)
