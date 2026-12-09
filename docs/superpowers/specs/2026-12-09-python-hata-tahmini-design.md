@@ -43,7 +43,7 @@ Mevcut proje, yani kendi AST aracı ve iki fonksiyonluk refaktör deneyi, bu çi
 
 - **Sınıflandırıcılar.** Lojistik regresyon, Naive Bayes, karar ağacı, k-NN ve rastgele orman. Topluluklar: soft voting, bagging, AdaBoost ve gradient boosting (scikit-learn).
 - **Tabanlar.** Rastgele sınıflandırıcı ve yalnızca LOC kullanan lojistik regresyon. Karmaşıklık metrikleri boyutla güçlü ilişkili olduğundan boyut tabanı şarttır.
-- **Doğrulama.** Tüm projelerin verisi birleştirilir ve gruplu 10 katlı çapraz doğrulama yapılır. Grup, hata kimliğidir; böylece aynı hatanın satırları farklı katmanlara bölünmez. Projeler arası doğrulama (proje bazında birini-dışarıda-bırak) isteğe bağlıdır ve yalnızca takvimde zaman kalırsa yapılır.
+- **Doğrulama.** Tüm projelerin verisi birleştirilir ve gruplu 10 katlı çapraz doğrulama yapılır. Grup, proje ve dosya yoludur. Aynı dosya birden fazla hatada yeniden kopyalandığı için aynı fonksiyon farklı katmanlara düşüp eğitimden teste sızabilirdi; dosya gruplaması bunu önler. Projeler arası doğrulama (proje bazında birini-dışarıda-bırak) isteğe bağlıdır ve yalnızca takvimde zaman kalırsa yapılır.
 - **Ölçütler.** AUC, F-ölçüsü ve MCC. Sınıf dengesizliği `class_weight` ile ele alınır.
 - **İstatistik.** Sınıflandırıcıların genel farkı Friedman testiyle sınanır. İkili karşılaştırmalarda Holm düzeltmeli Wilcoxon testi kullanılır, etki büyüklüğü Cliff's delta ile verilir.
 - **Öznitelik seçimi.** ANOVA F, karşılıklı bilgi ve rastgele orman önemi yöntemlerinin her biri metriklerin en iyi yarısını seçer. En az iki yöntemin seçtiği metrikler kullanılır.
@@ -59,7 +59,7 @@ Mevcut `experiments/` düzeni izlenir:
 | `experiments/faults/models.py` | Sınıflandırıcılar, doğrulama, öznitelik seçimi, istatistik testleri |
 | `experiments/faults/report.py` | Tablo ve şekiller (bildiri ve sunum için) |
 | `experiments/evidence/faults/` | Veri seti, sonuç JSON/CSV'leri ve şekiller |
-| `tests/test_fault_labels.py` | Yama bölümü ile fonksiyon örtüşmesi etiketleme kontrolü |
+| `tests/test_faults_*.py` | Her modülün testleri (etiketleme, madencilik, öznitelikler, modeller, rapor) |
 
 ## Teslim dosyaları
 
