@@ -1,0 +1,9 @@
+project,bug_id,path,kind
+PySnooper,2,,buggy_not_parent
+PySnooper,2,pysnooper/__init__.py,path_not_scanned
+cookiecutter,4,cookiecutter/exceptions.py,path_not_scanned
+fastapi,14,fastapi/openapi/models.py,path_not_scanned
+keras,12,,buggy_not_parent
+keras,12,,no_source_change
+matplotlib,15,examples/userdemo/colormap_normalizations_symlognorm.py,path_not_scanned
+sanic,5,sanic/log.py,path_not_scanned
