@@ -77,14 +77,30 @@ def markdown(result: dict, summary: list[dict]) -> str:
 def figures(result: dict, folds: list[dict]) -> None:
     models = list(result["as2"]["auc"]["vs_baseline"])
     data = [[float(r["auc"]) for r in folds if r["setting"] == "tum" and r["model"] == m] for m in models]
-    fig, ax = plt.subplots(figsize=(9, 4))
-    ax.boxplot(data, tick_labels=models)
-    ax.axhline(result["as2"]["loc_baseline"]["auc"], linestyle="--", color="gray",
-               label="Yalnızca LOC (medyan)")
-    ax.set_ylabel("AUC")
-    ax.legend(loc="lower right")
-    fig.tight_layout()
-    fig.savefig(DESTINATION / "auc.png", dpi=200)
+    from matplotlib.ticker import FuncFormatter, MultipleLocator
+
+    fig, ax = plt.subplots(figsize=(8, 3.5), layout="constrained")
+    ax.boxplot(
+        data[::-1], tick_labels=models[::-1], vert=False, patch_artist=True, widths=0.56,
+        boxprops={"facecolor": "#DBEFEA", "edgecolor": "#137C73", "linewidth": 1.25},
+        medianprops={"color": "#12263A", "linewidth": 1.8},
+        whiskerprops={"color": "#52667A"},
+        capprops={"color": "#52667A"},
+        flierprops={"marker": "o", "markersize": 3, "markeredgecolor": "#52667A"},
+    )
+    baseline = result["as2"]["loc_baseline"]["auc"]
+    ax.axvline(baseline, linestyle="--", color="#A04821", linewidth=1.6, zorder=1)
+    ax.set_title(f"Kesikli çizgi: yalnızca LOC · medyan {num(baseline)}",
+                 loc="left", color="#8B3C1A", fontsize=12, pad=8)
+    ax.set_xlabel("ROC AUC", color="#12263A", fontsize=12)
+    ax.xaxis.set_major_locator(MultipleLocator(0.05))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: num(value)))
+    ax.tick_params(axis="both", labelsize=11, colors="#263E54", length=0, pad=5)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color="#DBE3EC", linewidth=0.8)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    fig.savefig(DESTINATION / "auc.png", dpi=300, facecolor="white")
     plt.close(fig)
 
 

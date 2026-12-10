@@ -91,9 +91,14 @@ def build(source: Path = SOURCE, output: Path = OUTPUT) -> None:
             document.add_heading(line[3:], level=2)
         elif match := IMAGE.match(line):
             document.add_picture(str(ROOT / match[2]), width=Cm(15))
-            document.paragraphs[-1].alignment = CENTER
+            figure = document.paragraphs[-1]
+            figure.alignment = CENTER
+            figure.paragraph_format.keep_with_next = True
+            figure.paragraph_format.space_after = Pt(3)
             caption = document.add_paragraph()
             caption.alignment = CENTER
+            caption.paragraph_format.keep_together = True
+            caption.paragraph_format.line_spacing = 1.0
             inline(caption, match[1])
         elif line.startswith(("Tablo ", "Şekil ")):
             caption = document.add_paragraph()
