@@ -1,0 +1,253 @@
+<!--
+Edge baska bir yolda kuruluysa msedge.exe yolunu degistirin.
+Ekran goruntuleri (proje kokunden; scan/compare/prioritize ciktilari artifacts/kilavuz-* altinda):
+msedge --headless --disable-gpu --hide-scrollbars --screenshot=docs\kilavuz\img\ekran-tarama.png --window-size=1280,800 file:///.../artifacts/kilavuz-scan/scan.html
+(ayni komut comparison.html ve priority.html icin ekran-karsilastirma.png ve ekran-oncelik.png)
+PDF olusturma (proje kokunden, PowerShell):
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$PWD\teslim\Kullanim-Kilavuzu.pdf" "file:///$($PWD.Path -replace '\\','/')/docs/kilavuz/kullanim-kilavuzu.html"
+-->
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Python Kod Kalitesi Analiz Aracı — Kullanım Kılavuzu</title>
+<style>
+@page{size:A4;margin:20mm 18mm 20mm 18mm;@bottom-center{content:counter(page);font:9pt Segoe UI,sans-serif;color:#555}}
+@page:first{@bottom-center{content:""}}
+body{font:10.5pt/1.5 "Segoe UI",Arial,sans-serif;color:#1b1b1b;margin:0}
+h1,h2,h3{break-after:avoid}
+h1{font-size:20pt;color:#14323a;border-bottom:2px solid #9ccc65;padding-bottom:4px;margin:0 0 10px}
+h2{font-size:13pt;color:#14323a;margin:16px 0 6px}
+h3{font-size:11pt;margin:12px 0 4px}
+section{break-before:page}
+section.flow{break-before:auto}
+section.cover{break-before:auto;text-align:center;padding-top:50mm}
+.cover h1{font-size:28pt;border:0;line-height:1.25}
+.cover p{font-size:13pt;margin:8px 0}
+li,p{orphans:3;widows:3}
+.k{break-after:avoid}
+pre,code{font-family:Consolas,"Cascadia Mono",monospace}
+code{background:#eef2ee;padding:0 3px;border-radius:3px;font-size:9.5pt}
+pre{background:#f3f5f3;border:1px solid #d5dbd5;border-left:4px solid #9ccc65;padding:7px 10px;font-size:8.8pt;line-height:1.4;white-space:pre-wrap;word-break:break-word;break-inside:avoid;margin:6px 0}
+pre code{background:none;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt;break-inside:avoid}
+th,td{border:1px solid #c9d1c9;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#e2ece2}
+figure{margin:8px 0;break-inside:avoid;text-align:center}
+figure img{max-width:100%;border:1px solid #ccc}
+figcaption{font-size:9pt;color:#555}
+.not{background:#fff8e1;border-left:4px solid #f0b429;padding:5px 10px;margin:8px 0;break-inside:avoid}
+ol.toc{line-height:1.8;font-size:11pt}
+</style></head><body>
+
+<section class="cover">
+<h1>Python Kod Kalitesi Analiz Aracı<br>— Kullanım Kılavuzu</h1>
+<p>YZM 4313 Yazılım Kalitesi</p>
+<p>Danışman: Doç. Dr. Emin Borandağ</p>
+<p>Aralık 2026</p>
+</section>
+
+<section>
+<h1>İçindekiler</h1>
+<ol class="toc">
+<li>Araç ne yapar</li><li>Kurulum</li><li>Hızlı başlangıç</li><li>Komutlar: scan, compare, prioritize</li>
+<li>Raporları okuma</li><li>Ölçüm kuralları</li><li>Çıkış kodları</li><li>Sunum demosu (demo.ps1)</li>
+<li>Araştırma hattını yeniden üretme</li><li>Teslim dosyalarını yeniden üretme</li><li>Testler</li><li>Sorun giderme</li>
+</ol>
+<p>Tüm komutlar PowerShell'de ve proje kökünde (<code>README.md</code> dosyasının bulunduğu klasör) çalıştırılır.</p>
+</section>
+
+<section class="flow">
+<h1>1. Araç ne yapar</h1>
+<p>Araç, Python kaynak kodundaki her fonksiyon ve metot için iki sayı ölçer: <b>dallanma puanı</b> (karar noktası sayısı; okuma ve test zorluğuna dair bir göstergedir) ve <b>fiziksel satır aralığı</b> (fonksiyonun ilk satırından son satırına kadar kaç satır kapladığı). Kaynak dosyalar çalıştırılmaz ve import edilmez, yalnızca soyut sözdizimi ağacı (AST) üzerinden incelenir. Bu yüzden yabancı bir kod tabanını güvenle taramak mümkündür.</p>
+<p>Ölçümler iki amaçla kullanılır: (1) inceleme önceliği vermek, yani çok dallanan veya çok uzun fonksiyonları işaretlemek; (2) bir refaktörün etkisini görmek, yani aynı kodun iki sürümünü fonksiyon düzeyinde karşılaştırmak. Üçüncü komut, ölçümleri testlerin çalıştırmadığı dal sayısıyla birleştirip test yazmaya nereden başlanacağını sıralar. Sonuçlar JSON ve çevrimdışı açılan tek dosyalık HTML raporu olarak yazılır.</p>
+<p>Projenin ikinci parçası bir araştırma hattıdır (<code>experiments/faults/</code>): BugsInPy'deki gerçek hatalardan fonksiyon düzeyinde bir veri seti çıkarır, 21 metrik hesaplar ve hata tahmini modellerini karşılaştırır. Ders makalesi ve sunum bu sonuçlardan üretilir.</p>
+<table><tr><th>Komut</th><th>Girdi</th><th>Çıktı</th></tr>
+<tr><td><code>scan</code></td><td>Python dosyası veya klasör</td><td><code>scan.json</code>, <code>scan.html</code></td></tr>
+<tr><td><code>compare</code></td><td>İki <code>scan.json</code></td><td><code>comparison.json</code>, <code>comparison.html</code></td></tr>
+<tr><td><code>prioritize</code></td><td><code>scan.json</code> + dal kapsamı JSON'u</td><td><code>priority.json</code>, <code>priority.html</code></td></tr></table>
+</section>
+
+<section class="flow">
+<h1>2. Kurulum</h1>
+<ul class="k"><li>Python <b>3.12 veya daha yeni</b> gerekir. Kontrol: </li></ul>
+<pre><code>python --version</code></pre>
+<ul class="k"><li>Proje kökünde düzenlenebilir kurulum:</li></ul>
+<pre><code>python -m pip install -e .</code></pre>
+<p>Kurulum yapmadan da proje kökünden <code>python -m kodkalitesi ...</code> çalışır.</p>
+<ul><li><code>[test]</code>: pytest ile birim testleri.</li></ul>
+<pre><code>python -m pip install -e ".[test]"</code></pre>
+<ul><li><code>[study]</code>: araştırma hattı (pytest, coverage, radon, scikit-learn, scipy, matplotlib, python-docx).</li></ul>
+<pre><code>python -m pip install -e ".[study]"</code></pre>
+<div class="not"><b>Not:</b> <code>scan</code>, <code>compare</code> ve <code>prioritize</code> hiçbir dış bağımlılık gerektirmez; yalnızca Python'un standart kütüphanesini kullanır.</div>
+</section>
+
+<section class="flow">
+<h1>3. Hızlı başlangıç</h1>
+<p>Bir klasörü tara ve raporu aç:</p>
+<pre><code>python -m kodkalitesi scan .\kodkalitesi --out artifacts\arac
+start artifacts\arac\scan.html</code></pre>
+<p>Terminalde şuna benzer bir satır görürsün (sayılar kod tabanına göre değişir):</p>
+<pre><code>28 fonksiyon ölçüldü. Rapor: artifacts\arac\scan.html</code></pre>
+<p class="k">HTML dosyası tek parçadır ve internet gerektirmez. Aşağıda bu taramanın ekran görüntüsü yer alır.</p>
+<figure><img src="img/ekran-tarama.png" alt="scan.html"><figcaption>Şekil 1. scan.html: özet kutuları, eşik notu, arama alanı ve fonksiyon tablosu.</figcaption></figure>
+</section>
+
+<section>
+<h1>4. Komutlar</h1>
+<p>Genel biçim: <code>python -m kodkalitesi {scan,compare,prioritize} ...</code>. Yardım için <code>-h</code> kullan.</p>
+<pre><code>python -m kodkalitesi --help
+python -m kodkalitesi scan --help</code></pre>
+
+<h2>4.1 scan</h2>
+<pre><code>python -m kodkalitesi scan SOURCE --out OUT</code></pre>
+<table><tr><th>Argüman</th><th>Açıklama</th></tr>
+<tr><td><code>source</code></td><td>Taranacak <code>.py</code> dosyası veya klasör. Bulunamazsa hata verir (çıkış kodu 1).</td></tr>
+<tr><td><code>--out OUT</code></td><td>Zorunlu. Tarama raporu klasörü; yoksa oluşturulur.</td></tr></table>
+<p>Çıktı: <code>OUT\scan.json</code> ve <code>OUT\scan.html</code>. Örnek:</p>
+<pre><code>python -m kodkalitesi scan .\kodkalitesi --out artifacts\arac</code></pre>
+
+<h2>4.2 compare</h2>
+<p>Aynı kaynak kapsamını iki sürümde tarayıp raporlarını karşılaştırır.</p>
+<pre><code>python -m kodkalitesi compare BEFORE AFTER --out OUT</code></pre>
+<table><tr><th>Argüman</th><th>Açıklama</th></tr>
+<tr><td><code>before</code></td><td>Önceki sürümün <code>scan.json</code> dosyası.</td></tr>
+<tr><td><code>after</code></td><td>Sonraki sürümün <code>scan.json</code> dosyası.</td></tr>
+<tr><td><code>--out OUT</code></td><td>Zorunlu. Karşılaştırma raporu klasörü.</td></tr></table>
+<p>Çıktı: <code>OUT\comparison.json</code> ve <code>OUT\comparison.html</code>. Örnek (depodaki SunTech refaktör kanıtı):</p>
+<pre><code>$v = 'experiments/evidence/suntech-cati-radari'
+python -m kodkalitesi compare "$v/once/scan.json" "$v/sonra/scan.json" --out artifacts\fark</code></pre>
+<pre><code>31 fonksiyon kaydı. Rapor: artifacts\fark\comparison.html</code></pre>
+
+<div style="break-inside:avoid"><h2>4.3 prioritize</h2>
+<p>Tarama ölçümlerini coverage.py dal kapsamıyla birleştirip test inceleme önceliği çıkarır.</p>
+<pre><code>python -m kodkalitesi prioritize SCAN COVERAGE [--prefix PREFIX] --out OUT</code></pre>
+<table><tr><th>Argüman</th><th>Açıklama</th></tr>
+<tr><td><code>scan</code></td><td>Aynı kaynak sürümünden alınmış <code>scan.json</code>.</td></tr>
+<tr><td><code>coverage</code></td><td>coverage.py'nin fonksiyon bilgisi ve dal kapsamı içeren JSON'u.</td></tr>
+<tr><td><code>--prefix PREFIX</code></td><td>İsteğe bağlı. Kapsam JSON'undaki dosya yolunun tarama köküne kadar olan bölümü.</td></tr>
+<tr><td><code>--out OUT</code></td><td>Zorunlu. Çıktı klasörü.</td></tr></table>
+</div>
+<p>Kapsam JSON'u <code>coverage run --branch</code> ile üretilmiş olmalıdır; aksi halde komut 1 koduyla "Dal kapsamı gerekli. Testleri coverage run --branch ile ölçün." hatası verir.</p>
+<p>Eşleşme dosya, nitelikli ad ve başlangıç satırına göre yapılır. Eşleşmeyen fonksiyonlar "Ölçülemedi" görünür ve komut 2 döndürür. Çıktı: <code>OUT\priority.json</code>, <code>OUT\priority.html</code>. Örnek (hazır deney verisi):</p>
+<pre><code>$vaka = 'experiments/evidence/study/suntech-cati-radari'
+python -m kodkalitesi prioritize "$vaka/scan.json" "$vaka/coverage.json" --prefix app/domain/hesap --out artifacts\oncelik
+start artifacts\oncelik\priority.html</code></pre>
+<pre><code>Rapor: artifacts\oncelik\priority.html</code></pre>
+</section>
+
+<section class="flow">
+<h1>5. Raporları okuma</h1>
+<h2>5.1 Tarama raporu (scan.html)</h2>
+<p>Üstte özet kutuları bulunur: taranan, hatalı ve hariç tutulan dosya sayısı, ölçülen fonksiyon sayısı ve eşiğe ulaşan fonksiyon sayısı. Altındaki tablo şu sütunlardan oluşur:</p>
+<table><tr><th>Sütun</th><th>Anlamı</th></tr>
+<tr><td>Fonksiyon</td><td>Fonksiyon veya metot adı</td></tr><tr><td>Dosya</td><td>Tarama köküne göre dosya yolu</td></tr>
+<tr><td>Başlangıç</td><td>Fonksiyonun ilk satır numarası</td></tr>
+<tr><td>Fiziksel satır aralığı</td><td>Bitiş − başlangıç + 1</td></tr>
+<tr><td>Dallanma puanı</td><td>Karar noktası puanı (bölüm 6)</td></tr></table>
+<p><b>Eşikler:</b> dallanma puanı ≥ 10 <i>veya</i> fiziksel satır aralığı ≥ 50 olan değerler tabloda kalın ve renkli gösterilir; bunlar inceleme önceliği taşır. Tablonun sağ üstündeki <b>"Fonksiyon veya dosya"</b> arama alanına yazdığın metne göre satırlar anında süzülür. Eşleşme yoksa bir uyarı görünür.</p>
+<h2>5.2 Karşılaştırma raporu (comparison.html)</h2>
+<figure><img src="img/ekran-karsilastirma.png" alt="comparison.html"><figcaption>Şekil 2. comparison.html: eşleşen fonksiyon özeti, durum sayıları ve önce/sonra/Δ sütunları. İlk satırda puan 6'dan 5'e, satır aralığı 47'den 44'e düşmüştür.</figcaption></figure>
+<p>Tablo her fonksiyon için önceki ve sonraki puanı ile satır aralığını ve farkı (Δ puan, Δ satır) gösterir. Negatif fark iyileşmedir (sadeleşme). Üstteki özet kutuları yalnızca iki sürümde eşleşen fonksiyonları kapsar.</p>
+<table><tr><th>Durum</th><th>Anlamı</th></tr>
+<tr><td>Eşleşti</td><td>İki sürümde aynı dosya yolu ve nitelikli ad var. Ölçümler değiştiyse Δ sütunları sıfırdan farklı olur (değişen fonksiyon); değişmediyse <code>+0</code> görünür.</td></tr>
+<tr><td>Eklendi</td><td>Yalnızca sonraki sürümde var</td></tr>
+<tr><td>Kaldırıldı</td><td>Yalnızca önceki sürümde var</td></tr>
+<tr><td>Belirsiz eşleşme</td><td>Aynı kimlikle birden fazla aday var</td></tr>
+<tr><td>Ölçülemedi</td><td>Dosya taranamadığı için ölçüm yok (aşağıya bakın)</td></tr></table>
+<div class="not"><b>Ölçülemedi</b>, kısmi taramada ayrıştırılamayan dosyadaki kayıtları ve öncelik raporunda kapsam belgesiyle eşleşmeyen fonksiyonları işaretler. Bu değerler "sıfır" anlamına gelmez; ölçüm yoktur. Bu durumda komut 2 döndürür.</div>
+<p>Dosya taşıma veya yeniden adlandırma, bir "Kaldırıldı" ve bir "Eklendi" satırı olarak görünür.</p>
+<h2>5.3 Öncelik raporu (priority.html)</h2>
+<p>Sütunlar: Fonksiyon, Dosya, Satır, Dallanma puanı, Fiziksel aralık, Çalıştırılmamış dal, Toplam dal. Testlerin çalıştırmadığı dalı en çok olan fonksiyonlar listenin başında yer alır (ölçülemeyenler en sonda); test yazmaya buradan başlanır.</p>
+<figure><img src="img/ekran-oncelik.png" alt="priority.html"><figcaption>Şekil 3. priority.html.</figcaption></figure>
+</section>
+
+<section class="flow">
+<h1>6. Ölçüm kuralları</h1>
+<ul>
+<li><b>Fiziksel satır aralığı:</b> <code>bitiş - başlangıç + 1</code>. Fonksiyonun içindeki boş satır ve yorumlar aralığa girer. Dekoratörler dışarıda kalır.</li>
+<li><b>Dallanma puanı:</b> her fonksiyon 1'den başlar. <code>if/elif</code>, koşullu ifade, döngü ve <code>except</code> başına puan eklenir. Her <code>and</code>/<code>or</code> düğümü için operand sayısının bir eksiği kadar puan eklenir. Comprehension içindeki her döngü ve filtre sayılır. <code>match</code> için her seçilebilir dal ve guard sayılır; düz koşulsuz varsayılan dal ek puan almaz. İç fonksiyonlar ayrı ölçülür.</li>
+<li><b>Rapor eşikleri:</b> dallanma puanı ≥ 10 veya fiziksel aralık ≥ 50 satır. Eşik inceleme önceliği verir.</li>
+<li><b>Karşılaştırma kimliği:</b> kaynak köküne göre dosya yolu ve nitelikli fonksiyon adı. Dosya taşıma ve yeniden adlandırma ekleme ve kaldırma olarak görünür. Kısmi taramada hatalı dosyadaki kayıtlar "ölçülemedi" işaretlenir.</li>
+<li><b>Kapsam:</b> bağlantılı dizinlere girilmez. Hariç tutulan dizinlerdeki erişilebilir <code>.py</code> dosyaları sayılır. Erişilemeyen dizinlerin içindeki dosya sayısı bilinmez.</li>
+</ul>
+<h1 style="margin-top:22px">7. Çıkış kodları</h1>
+<table><tr><th>Kod</th><th>Anlamı</th></tr>
+<tr><td><code>0</code></td><td>İşlem tamamlandı</td></tr>
+<tr><td><code>1</code></td><td>Argüman, girdi veya çıktı hatası (örneğin kaynak yolu bulunamadı)</td></tr>
+<tr><td><code>2</code></td><td>Kısmi sonuç. Geçerli ölçümler ve hata listesi raporda bulunur</td></tr></table>
+<p>Son komutun kodunu görmek için PowerShell'de <code>$LASTEXITCODE</code> yaz.</p>
+<pre><code>python -m kodkalitesi scan .\olmayan --out artifacts\x
+Hata: Kaynak yolu bulunamadı.
+$LASTEXITCODE   # 1</code></pre>
+</section>
+
+<section class="flow">
+<h1>8. Sunum demosu</h1>
+<p>Sunumda üç adımı sırayla gösteren betik proje kökündedir:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File .\demo.ps1</code></pre>
+<table><tr><th>Adım</th><th>Gösterilen</th></tr>
+<tr><td>1</td><td>Canlı tarama: <code>scan ./kodkalitesi</code>; çıktı <code>artifacts/demo/tarama/scan.html</code></td></tr>
+<tr><td>2</td><td>Refaktör karşılaştırması: SunTech önce/sonra taramaları; çıktı <code>artifacts/demo/fark/comparison.html</code>. Sayfada <code>uygunluk_skoru_hesapla</code> aratılırsa puan 6'dan 5'e düştüğü görülür.</td></tr>
+<tr><td>3</td><td>Test önceliği raporu: depodaki hazır <code>experiments/evidence/study/suntech-cati-radari/priority.html</code> açılır (bu adımda komut çalışmaz)</td></tr>
+</table>
+<table><tr><th>Anahtar</th><th>Etkisi</th></tr>
+<tr><td><code>-NoPause</code></td><td>Adımlar arasında Enter beklemez (varsayılan: her adımdan sonra "Devam etmek için Enter")</td></tr>
+<tr><td><code>-NoOpen</code></td><td>Raporları tarayıcıda açmaz</td></tr></table>
+<p>Betik başta Python 3.12+ kontrolü yapar; yoksa hata verip 1 koduyla çıkar. Kesintisiz çalıştırmak için:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File .\demo.ps1 -NoPause -NoOpen</code></pre>
+</section>
+
+<section class="flow">
+<h1>9. Araştırma hattını yeniden üretme</h1>
+<p>Hat BugsInPy'nin 17 projesindeki gerçek hatalardan fonksiyon düzeyinde veri seti üretir ve modelleri karşılaştırır. Önce <code>[study]</code> paketlerini kur ve BugsInPy'yi klonla. <b>Madencilik adımı bu klona ve ağ erişimine ihtiyaç duyar</b>: <code>faults.mine</code> her projenin kaynak (upstream) deposunu getirir ve her düzeltme için <code>git show</code> çalıştırır. Süre ölçülmedi. Öznitelik adımı madencilik çıktılarını (<code>functions.csv</code> ve sürüm görüntüleri) okur.</p>
+<pre><code>python -m pip install -e ".[study]"
+git clone --depth 1 https://github.com/soarsmu/BugsInPy experiments/work/BugsInPy
+python -B -m experiments.faults.mine
+python -B -m experiments.faults.features
+python -B -m experiments.faults.run
+python -B -m experiments.faults.report
+python -B -m experiments.build_paper
+npm install --prefix experiments/work/node pptxgenjs@3
+node experiments/faults/build_slides.cjs</code></pre>
+<table><tr><th>Adım</th><th>Üretir</th></tr>
+<tr><td><code>faults.mine</code></td><td><code>experiments/evidence/faults/</code> altında <code>functions.csv</code>, <code>issues.csv</code>, <code>dataset-summary.csv</code></td></tr>
+<tr><td><code>faults.features</code></td><td>aynı klasörde <code>features.csv</code> (21 metrik)</td></tr>
+<tr><td><code>faults.run</code></td><td><code>folds.csv</code>, <code>results.json</code> (10 katlı çapraz doğrulama, modeller, istatistik testleri)</td></tr>
+<tr><td><code>faults.report</code></td><td><code>experiments/results-faults.md</code>, <code>auc.png</code></td></tr>
+<tr><td><code>build_paper</code></td><td><code>teslim/Bildiri.docx</code></td></tr>
+<tr><td><code>build_slides.cjs</code></td><td><code>teslim/Python-Kod-Kalitesi-Sunum.pptx</code></td></tr></table>
+<p>Depoda hazır çıktılar bulunur; hattı yeniden çalıştırmak yalnızca doğrulama içindir. Aynı yöntemin ilk vakası olan iki kod tabanı refaktör deneyi ayrıca şu komutla tekrarlanır (SunTech ve Dijital Asistan depoları gerekir, ayrıntı <code>experiments/README.md</code> dosyasındadır):</p>
+<pre><code>python -B -m experiments.run</code></pre>
+</section>
+
+<section class="flow">
+<h1>10. Teslim dosyalarını yeniden üretme</h1>
+<h3>Makale (Word)</h3>
+<p><code>teslim/makale.md</code> kaynağından bölüm düzenine uygun Word dosyası üretir. <code>python-docx</code> gerekir (<code>[study]</code> ile gelir).</p>
+<pre><code>python -B -m experiments.build_paper</code></pre>
+<p>Çıktı: <code>teslim\Bildiri.docx</code>.</p>
+<h3>Sunum (PowerPoint)</h3>
+<p>Node.js gerekir. Önce <code>pptxgenjs</code> kurulur, sonra betik çalıştırılır:</p>
+<pre><code>npm install --prefix experiments/work/node pptxgenjs@3
+node experiments/faults/build_slides.cjs</code></pre>
+<p>Çıktı: <code>teslim\Python-Kod-Kalitesi-Sunum.pptx</code>.</p>
+<h3>Ekip bilgisi ve tarih</h3>
+<p>Sunum kapağındaki ve slaytlardaki ekip adları, danışman, tarih, sonuçlar ve roller <code>teslim/ekip.json</code> dosyasından okunur (<code>members</code>, <code>advisor</code>, <code>date</code>, <code>conclusions</code>, <code>roles</code>). Adlar kesinleşince bu dosyayı düzenleyip sunumu yeniden üret. <code>build_paper.py</code> bu dosyayı okumaz; makaledeki adlar <code>teslim/makale.md</code> içinde doldurulur.</p>
+<h2>11. Testler</h2>
+<pre><code>python -m pip install -e ".[test]"
+python -B -m pytest -q -p no:cacheprovider</code></pre>
+<p><code>-B</code> ve <code>-p no:cacheprovider</code> depoda <code>__pycache__</code> ve önbellek dosyası bırakmaz.</p>
+</section>
+
+<section class="flow">
+<h1>12. Sorun giderme</h1>
+<table><tr><th>Belirti</th><th>Çözüm</th></tr>
+<tr><td>Eski kod sayfasında Türkçe karakterler <code>ı</code> gibi kaçış dizilerine dönüşür (araç backslashreplace kullanır)</td><td>CMD'de <code>chcp 65001</code>. PowerShell'de:<pre><code>$env:PYTHONIOENCODING='utf-8'</code></pre></td></tr>
+<tr><td>"Betik çalıştırma devre dışı" hatası (<code>demo.ps1</code>)</td><td>Betiği ilkeyi atlayarak çalıştır:<pre><code>powershell -ExecutionPolicy Bypass -File .\demo.ps1</code></pre></td></tr>
+<tr><td><code>python</code> bulunamadı veya sürüm eski</td><td><code>python --version</code> 3.12 veya üstünü göstermeli. Python'u python.org'dan kur ve "Add to PATH" seç; Windows'ta <code>py -3.12 -m kodkalitesi ...</code> kullanılabilir.</td></tr>
+<tr><td>Çıkış kodu 2</td><td>Kısmi sonuçtur, çökme değildir. Raporu aç: ayrıştırılamayan dosyalar veya eşleşmeyen fonksiyonlar "Ölçülemedi" olarak listelenir. Hatalı dosyayı düzeltip yeniden tara; <code>prioritize</code> için <code>--prefix</code> değerini kontrol et.</td></tr>
+<tr><td>"Dal kapsamı gerekli. Testleri coverage run --branch ile ölçün." (<code>prioritize</code>, çıkış kodu 1)</td><td>Kapsam JSON'unu <code>coverage run --branch</code> ile yeniden üret.</td></tr>
+<tr><td>Çıkış kodu 1</td><td>Yanlış yol veya eksik argüman. <code>--help</code> çıktısına bak.</td></tr>
+<tr><td><code>pptxgenjs</code> bulunamadı</td><td><code>npm install --prefix experiments/work/node pptxgenjs@3</code> komutunu çalıştır (Node.js kurulu olmalı), sonra <code>node experiments/faults/build_slides.cjs</code>.</td></tr>
+<tr><td><code>ModuleNotFoundError</code> (radon, docx, sklearn)</td><td><code>python -m pip install -e ".[study]"</code></td></tr></table>
+</section>
+</body></html>

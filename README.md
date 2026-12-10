@@ -81,5 +81,6 @@ Deneyde asıl Git depolarından alınan sabit sürümler kullanılır. Testler v
 - [PowerPoint sunumu](teslim/Python-Kod-Kalitesi-Sunum.pptx)
 - [Bildiri (Word)](teslim/Bildiri.docx)
 - [Makale kaynağı](teslim/makale.md)
+- [Kullanım kılavuzu (PDF)](teslim/Kullanim-Kilavuzu.pdf)
 
 Kapak ve slaytlardaki ekip bilgisi `teslim/ekip.json` dosyasındadır.
